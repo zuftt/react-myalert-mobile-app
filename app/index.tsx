@@ -1,11 +1,11 @@
 import app from "../firebase";
 import { useEffect, useState } from "react";
 import "react-native-get-random-values";
-import { getAuth, onAuthStateChanged } from "firebase/auth";
+import { getAuth, onAuthStateChanged, User } from "firebase/auth";
 import { Redirect } from "expo-router";
 import { ActivityIndicator, View } from "react-native";
 export default function App() {
-  const [user, setUser] = useState();
+  const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const auth = getAuth(app);
   useEffect(() => {
